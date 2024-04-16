@@ -7,7 +7,8 @@
       "isHD": true,
       "targetAudience": "Children",
       "channelNumber": 27,
-      "averageViewerRating": 7.5
+      "averageViewerRating": 7.5,
+      "logo": "https://seeklogo.com/images/N/nickelodeon-logo-FD94620787-seeklogo.com.png"
     },
     {
       "id": 2,
@@ -16,7 +17,8 @@
       "isHD": true,
       "targetAudience": "Children",
       "channelNumber": 56,
-      "averageViewerRating": 9.2
+      "averageViewerRating": 9.2,
+      "logo": "https://seeklogo.com/images/C/Cartoon_Network-logo-52C61AE091-seeklogo.com.png"
     },
     {
       "id": 3,
@@ -25,7 +27,8 @@
       "isHD": true,
       "targetAudience": "Children",
       "channelNumber": 81,
-      "averageViewerRating": 6.8
+      "averageViewerRating": 6.8,
+      "logo": "https://seeklogo.com/images/N/new-disney-channel-logo-9E50BDA03A-seeklogo.com.png"
     },
     {
       "id": 4,
@@ -34,7 +37,8 @@
       "isHD": false,
       "targetAudience": "General",
       "channelNumber": 12,
-      "averageViewerRating": 8.4
+      "averageViewerRating": 8.4,
+      "logo": "https://seeklogo.com/images/B/bbc-logo-FEFD4C77C8-seeklogo.com.png"
     },
     {
       "id": 5,
@@ -43,7 +47,8 @@
       "isHD": false,
       "targetAudience": "Adults",
       "channelNumber": 39,
-      "averageViewerRating": 6.1
+      "averageViewerRating": 6.1,
+      "logo": "https://seeklogo.com/images/H/HBO-logo-6D447EB3D5-seeklogo.com.png"
     },
     {
       "id": 6,
@@ -52,7 +57,8 @@
       "isHD": false,
       "targetAudience": "General",
       "channelNumber": 72,
-      "averageViewerRating": 5.8
+      "averageViewerRating": 5.8,
+      "logo": "https://seeklogo.com/images/P/public-broadcasting-service-pbs-logo-2783595EEE-seeklogo.com.png"
     },
     {
       "id": 7,
@@ -61,7 +67,8 @@
       "isHD": true,
       "targetAudience": "General",
       "channelNumber": 19,
-      "averageViewerRating": 7.3
+      "averageViewerRating": 7.3,
+      "logo": "https://seeklogo.com/images/F/Fox-logo-F6A19BA40C-seeklogo.com.png"
     },
     {
       "id": 8,
@@ -70,7 +77,8 @@
       "isHD": true,
       "targetAudience": "General",
       "channelNumber": 94,
-      "averageViewerRating": 6.5
+      "averageViewerRating": 6.5,
+      "logo": "https://seeklogo.com/images/T/tnt-latin-america-logo-6C5053D00E-seeklogo.com.png"
     },
     {
       "id": 9,
@@ -79,7 +87,8 @@
       "isHD": true,
       "targetAudience": "Adults",
       "channelNumber": 37,
-      "averageViewerRating": 8.9
+      "averageViewerRating": 8.9,
+      "logo": "https://seeklogo.com/images/A/amc-logo-AB7E62FB02-seeklogo.com.png"
     },
     {
       "id": 10,
@@ -88,7 +97,8 @@
       "isHD": true,
       "targetAudience": "General",
       "channelNumber": 63,
-      "averageViewerRating": 7.6
+      "averageViewerRating": 7.6,
+      "logo": "https://seeklogo.com/images/N/National_Geographic-logo-A43277202F-seeklogo.com.png"
     },
     {
       "id": 11,
@@ -97,7 +107,8 @@
       "isHD": true,
       "targetAudience": "Sports",
       "channelNumber": 55,
-      "averageViewerRating": 8.2
+      "averageViewerRating": 8.2,
+      "logo": "https://seeklogo.com/images/E/espn-logo-BC988A9422-seeklogo.com.png"
     },
     {
       "id": 12,
@@ -106,7 +117,8 @@
       "isHD": true,
       "targetAudience": "General",
       "channelNumber": 84,
-      "averageViewerRating": 6.9
+      "averageViewerRating": 6.9,
+      "logo": "https://seeklogo.com/images/D/discovery-channel-2019-logo-676A306A0B-seeklogo.com.png"
     },
     {
       "id": 13,
@@ -115,7 +127,8 @@
       "isHD": false,
       "targetAudience": "General",
       "channelNumber": 45,
-      "averageViewerRating": 7.8
+      "averageViewerRating": 7.8,
+      "logo": "https://seeklogo.com/images/H/history-channel-logo-7821A600FE-seeklogo.com.png"
     },
     {
       "id": 14,
@@ -124,7 +137,8 @@
       "isHD": true,
       "targetAudience": "General",
       "channelNumber": 32,
-      "averageViewerRating": 6.7
+      "averageViewerRating": 6.7,
+      "logo": "https://seeklogo.com/images/F/food-network-logo-9D0CB10F04-seeklogo.com.png"
     },
     {
       "id": 15,
@@ -133,7 +147,8 @@
       "isHD": true,
       "targetAudience": "Young Adults",
       "channelNumber": 88,
-      "averageViewerRating": 6.3
+      "averageViewerRating": 6.3,
+      "logo": "https://seeklogo.com/images/M/mtv-music-television-logo-B016199701-seeklogo.com.png"
     }
   ],
   "shows": [
@@ -145,7 +160,8 @@
       "premierDate": "1999-05-01",
       "isOngoing": true,
       "totalEpisodes": 272,
-      "averageLength": 11.7
+      "averageLength": 11.7,
+      "logo": "https://seeklogo.com/images/S/spongebob-squarepante-logo-9F8BAA8EA6-seeklogo.com.png"
     },
     {
       "id": 2,
@@ -155,7 +171,8 @@
       "premierDate": "2001-03-30",
       "isOngoing": false,
       "totalEpisodes": 172,
-      "averageLength": 22.3
+      "averageLength": 22.3,
+      "logo": "https://seeklogo.com/images/F/fairly-odd-parents-logo-B1B17188A4-seeklogo.com.png"
     },
     {
       "id": 3,
@@ -165,7 +182,8 @@
       "premierDate": "2013-04-23",
       "isOngoing": true,
       "totalEpisodes": 394,
-      "averageLength": 11.8
+      "averageLength": 11.8,
+      "logo": "https://seeklogo.com/images/T/teen-titans-go-logo-4C6F96FEBA-seeklogo.com.png"
     },
     {
       "id": 4,
@@ -175,7 +193,8 @@
       "premierDate": "2010-04-05",
       "isOngoing": false,
       "totalEpisodes": 283,
-      "averageLength": 11.5
+      "averageLength": 11.5,
+      "logo": "https://seeklogo.com/images/A/adventure-time-logo-FE1B204B3D-seeklogo.com.png"
     },
     {
       "id": 5,
@@ -185,7 +204,8 @@
       "premierDate": "2006-05-05",
       "isOngoing": false,
       "totalEpisodes": 125,
-      "averageLength": 24.9
+      "averageLength": 24.9,
+      "logo": "https://seeklogo.com/images/M/mickey-mouse-clubhouse-logo-93F3131D59-seeklogo.com.png"
     },
     {
       "id": 6,
@@ -195,7 +215,8 @@
       "premierDate": "1987-09-18",
       "isOngoing": true,
       "totalEpisodes": 100,
-      "averageLength": 22.6
+      "averageLength": 22.6,
+      "logo": "https://seeklogo.com/images/D/DuckTales-logo-4851D91EAF-seeklogo.com.png"
     },
     {
       "id": 7,
@@ -205,7 +226,8 @@
       "premierDate": "1963-11-23",
       "isOngoing": true,
       "totalEpisodes": 694,
-      "averageLength": 45.2
+      "averageLength": 45.2,
+      "logo": "https://seeklogo.com/images/D/doctor-who-2023-logo-4D898403F1-seeklogo.com.png"
     },
     {
       "id": 8,
@@ -215,7 +237,8 @@
       "premierDate": "2019-06-16",
       "isOngoing": true,
       "totalEpisodes": 18,
-      "averageLength": 57.8
+      "averageLength": 57.8,
+      "logo": "https://seeklogo.com/images/E/euphoria-logo-00ACF5514A-seeklogo.com.png"
     },
     {
       "id": 9,
@@ -225,7 +248,8 @@
       "premierDate": "1971-01-10",
       "isOngoing": false,
       "totalEpisodes": 84,
-      "averageLength": 50.5
+      "averageLength": 50.5,
+      "logo": "https://seeklogo.com/images/M/Masterpiece-logo-8E12CAC486-seeklogo.com.png"
     },
     {
       "id": 10,
@@ -235,7 +259,8 @@
       "premierDate": "1999-01-31",
       "isOngoing": true,
       "totalEpisodes": 392,
-      "averageLength": 22.7
+      "averageLength": 22.7,
+      "logo": "https://seeklogo.com/images/F/family-guy-logo-8E8042C80B-seeklogo.com.png"
     }
   ]
 }
