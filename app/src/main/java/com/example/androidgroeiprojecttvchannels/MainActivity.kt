@@ -4,7 +4,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -31,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Devices
@@ -65,21 +65,21 @@ class MainActivity : ComponentActivity() {
 // Functie om de records van hoofdentiteiten als een array van objecten terug te geven
 fun tvChannelsToArray(): Array<TVChannel> {
     return arrayOf(
-        TVChannel(1,"Nickelodeon", LocalDate.of(1977, 12, 1), true, TargetAudience.CHILDREN, 27, 7.5, "https://seeklogo.com/images/N/nickelodeon-logo-FD94620787-seeklogo.com.png"),
-        TVChannel(2, "Cartoon Network", LocalDate.of(1992, 10, 1), true, TargetAudience.CHILDREN, 56, 9.2, "https://seeklogo.com/images/C/Cartoon_Network-logo-52C61AE091-seeklogo.com.png"),
-        TVChannel(3, "Disney Channel", LocalDate.of(1983, 4, 18), true, TargetAudience.CHILDREN, 81, 6.8, "https://seeklogo.com/images/N/new-disney-channel-logo-9E50BDA03A-seeklogo.com.png"),
-        TVChannel(4, "BBC", LocalDate.of(1922, 11, 14), false, TargetAudience.GENERAL, 12, 8.4, "https://seeklogo.com/images/B/bbc-logo-FEFD4C77C8-seeklogo.com.png"),
-        TVChannel(5, "HBO", LocalDate.of(1972, 11, 8), false, TargetAudience.ADULTS, 39, 6.1, "https://seeklogo.com/images/H/HBO-logo-6D447EB3D5-seeklogo.com.png"),
-        TVChannel(6, "PBS", LocalDate.of(1969, 10, 5), false, TargetAudience.GENERAL, 72, 5.8, "https://seeklogo.com/images/P/public-broadcasting-service-pbs-logo-2783595EEE-seeklogo.com.png"),
-        TVChannel(7, "Fox", LocalDate.of(1986, 10, 9), true, TargetAudience.GENERAL, 19, 7.3, "https://seeklogo.com/images/F/Fox-logo-F6A19BA40C-seeklogo.com.png"),
-        TVChannel(8, "TNT", LocalDate.of(1988, 10, 3), true, TargetAudience.GENERAL, 94, 6.5, "https://seeklogo.com/images/T/tnt-latin-america-logo-6C5053D00E-seeklogo.com.png"),
-        TVChannel(9, "AMC", LocalDate.of(1984, 10, 1), true, TargetAudience.ADULTS, 37, 8.9, "https://seeklogo.com/images/A/amc-logo-AB7E62FB02-seeklogo.com.png"),
-        TVChannel(10, "National Geographic", LocalDate.of(1997, 9, 1), true, TargetAudience.GENERAL, 63, 7.6, "https://seeklogo.com/images/N/National_Geographic-logo-A43277202F-seeklogo.com.png"),
-        TVChannel(11,"ESPN", LocalDate.of(1979, 9, 7), true, TargetAudience.SPORTS, 55, 8.2, "https://seeklogo.com/images/E/espn-logo-BC988A9422-seeklogo.com.png"),
-        TVChannel(12, "Discovery Channel", LocalDate.of(1985, 6, 17), true, TargetAudience.GENERAL, 84, 6.9, "https://seeklogo.com/images/D/discovery-channel-2019-logo-676A306A0B-seeklogo.com.png"),
-        TVChannel(13, "History Channel", LocalDate.of(1995, 1, 1), false, TargetAudience.GENERAL, 45, 7.8, "https://seeklogo.com/images/H/history-channel-logo-7821A600FE-seeklogo.com.png"),
-        TVChannel(14, "Food Network", LocalDate.of(1993, 11, 23), true, TargetAudience.GENERAL, 32, 6.7, "https://seeklogo.com/images/F/food-network-logo-9D0CB10F04-seeklogo.com.png"),
-        TVChannel(15, "MTV", LocalDate.of(1981, 8, 1), true, TargetAudience.YOUNG_ADULTS, 88, 6.3, "https://seeklogo.com/images/M/mtv-music-television-logo-B016199701-seeklogo.com.png")
+        TVChannel(1, R.drawable.nickelodeon_logo_fd94620787_seeklogo_com,"Nickelodeon", LocalDate.of(1977, 12, 1), true, TargetAudience.CHILDREN, 27, 7.5, "https://seeklogo.com/images/N/nickelodeon-logo-FD94620787-seeklogo.com.png"),
+        TVChannel(2, R.drawable.cartoon_network_logo_52c61ae091_seeklogo_com, "Cartoon Network", LocalDate.of(1992, 10, 1), true, TargetAudience.CHILDREN, 56, 9.2, "https://seeklogo.com/images/C/Cartoon_Network-logo-52C61AE091-seeklogo.com.png"),
+        TVChannel(3, R.drawable.new_disney_channel_logo_9e50bda03a_seeklogo_com, "Disney Channel", LocalDate.of(1983, 4, 18), true, TargetAudience.CHILDREN, 81, 6.8, "https://seeklogo.com/images/N/new-disney-channel-logo-9E50BDA03A-seeklogo.com.png"),
+        TVChannel(4, R.drawable.bbc_logo_fefd4c77c8_seeklogo_com, "BBC", LocalDate.of(1922, 11, 14), false, TargetAudience.GENERAL, 12, 8.4, "https://seeklogo.com/images/B/bbc-logo-FEFD4C77C8-seeklogo.com.png"),
+        TVChannel(5, R.drawable.hbo_logo_6d447eb3d5_seeklogo_com, "HBO", LocalDate.of(1972, 11, 8), false, TargetAudience.ADULTS, 39, 6.1, "https://seeklogo.com/images/H/HBO-logo-6D447EB3D5-seeklogo.com.png"),
+        TVChannel(6, R.drawable.public_broadcasting_service_pbs_logo_2783595eee_seeklogo_com, "PBS", LocalDate.of(1969, 10, 5), false, TargetAudience.GENERAL, 72, 5.8, "https://seeklogo.com/images/P/public-broadcasting-service-pbs-logo-2783595EEE-seeklogo.com.png"),
+        TVChannel(7, R.drawable.fox_logo_f6a19ba40c_seeklogo_com, "Fox", LocalDate.of(1986, 10, 9), true, TargetAudience.GENERAL, 19, 7.3, "https://seeklogo.com/images/F/Fox-logo-F6A19BA40C-seeklogo.com.png"),
+        TVChannel(8, R.drawable.tnt_latin_america_logo_6c5053d00e_seeklogo_com, "TNT", LocalDate.of(1988, 10, 3), true, TargetAudience.GENERAL, 94, 6.5, "https://seeklogo.com/images/T/tnt-latin-america-logo-6C5053D00E-seeklogo.com.png"),
+        TVChannel(9, R.drawable.amc_logo_ab7e62fb02_seeklogo_com, "AMC", LocalDate.of(1984, 10, 1), true, TargetAudience.ADULTS, 37, 8.9, "https://seeklogo.com/images/A/amc-logo-AB7E62FB02-seeklogo.com.png"),
+        TVChannel(10, R.drawable.national_geographic_logo_a43277202f_seeklogo_com, "National Geographic", LocalDate.of(1997, 9, 1), true, TargetAudience.GENERAL, 63, 7.6, "https://seeklogo.com/images/N/National_Geographic-logo-A43277202F-seeklogo.com.png"),
+        TVChannel(11,R.drawable.espn_logo_bc988a9422_seeklogo_com, "ESPN", LocalDate.of(1979, 9, 7), true, TargetAudience.SPORTS, 55, 8.2, "https://seeklogo.com/images/E/espn-logo-BC988A9422-seeklogo.com.png"),
+        TVChannel(12, R.drawable.discovery_channel_2019_logo_676a306a0b_seeklogo_com, "Discovery Channel", LocalDate.of(1985, 6, 17), true, TargetAudience.GENERAL, 84, 6.9, "https://seeklogo.com/images/D/discovery-channel-2019-logo-676A306A0B-seeklogo.com.png"),
+        TVChannel(13, R.drawable.history_channel_logo_7821a600fe_seeklogo_com,"History Channel", LocalDate.of(1995, 1, 1), false, TargetAudience.GENERAL, 45, 7.8, "https://seeklogo.com/images/H/history-channel-logo-7821A600FE-seeklogo.com.png"),
+        TVChannel(14, R.drawable.food_network_logo_9d0cb10f04_seeklogo_com, "Food Network", LocalDate.of(1993, 11, 23), true, TargetAudience.GENERAL, 32, 6.7, "https://seeklogo.com/images/F/food-network-logo-9D0CB10F04-seeklogo.com.png"),
+        TVChannel(15, R.drawable.mtv_music_television_logo_b016199701_seeklogo_com, "MTV", LocalDate.of(1981, 8, 1), true, TargetAudience.YOUNG_ADULTS, 88, 6.3, "https://seeklogo.com/images/M/mtv-music-television-logo-B016199701-seeklogo.com.png")
     )
 }
 
@@ -98,12 +98,13 @@ fun tvShowsToArray(): Array<TVShow> {
     )
 }
 
+
 fun getAantalShows(channelId: Int): Int {
     return tvChannelsToArray().count { it.id == channelId }
 }
 
 @Composable
-@Preview(device = Devices.TABLET)
+@Preview
 fun ArtSpaceAppLayout(modifier: Modifier = Modifier) {
     var currentIndex by remember { mutableStateOf(0) }
     val currentArtwork = tvChannelsToArray()[currentIndex]
@@ -113,7 +114,7 @@ fun ArtSpaceAppLayout(modifier: Modifier = Modifier) {
             .fillMaxSize()
             .padding(50.dp)
     ) {
-        ArtSpaceImage(currentArtwork.logo, modifier = Modifier.weight(4f))
+        ArtSpaceImage(currentArtwork.drawableLogo, currentArtwork.name, modifier = Modifier.weight(4f))
         Spacer(modifier = Modifier.weight(0.5f))
         ArtSpaceInfo(currentArtwork.name, currentArtwork.targetAudience, currentArtwork.channelNumber, currentArtwork.averageViewerRating,  modifier = Modifier.weight(1f))
         Spacer(modifier = Modifier.weight(0.5f))
@@ -151,13 +152,14 @@ fun ArtSpaceAppLayout(modifier: Modifier = Modifier) {
 
 @Composable
 fun ArtSpaceImage(
-    currentArtwork: String,
+    @DrawableRes currentArtworkLogo: Int,
+    currentArtworkDescription: String,
     modifier: Modifier = Modifier
 ) {
 
     Image(
-        painter = currentArtwork,
-        contentDescription = currentArtwork,
+        painter = painterResource(id = currentArtworkLogo),
+        contentDescription = currentArtworkDescription,
         modifier = modifier
             .fillMaxSize()
             .shadow(20.dp, shape = RoundedCornerShape(8.dp))
