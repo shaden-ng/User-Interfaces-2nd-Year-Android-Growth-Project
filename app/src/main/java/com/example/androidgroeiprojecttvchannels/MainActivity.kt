@@ -3,13 +3,40 @@ package com.example.androidgroeiprojecttvchannels
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.androidgroeiprojecttvchannels.ui.theme.AndroidGroeiProjectTVChannelsTheme
 import model.Genre
 import model.TVChannel
@@ -27,28 +54,13 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    Greeting("Android")
+                    ArtSpaceAppLayout()
                 }
             }
         }
     }
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    AndroidGroeiProjectTVChannelsTheme {
-        Greeting("Android")
-    }
-}
 
 // Functie om de records van hoofdentiteiten als een array van objecten terug te geven
 fun tvChannelsToArray(): Array<TVChannel> {
@@ -88,4 +100,112 @@ fun tvShowsToArray(): Array<TVShow> {
 
 fun getAantalShows(channelId: Int): Int {
     return tvChannelsToArray().count { it.id == channelId }
+}
+
+@Composable
+@Preview(device = Devices.TABLET)
+fun ArtSpaceAppLayout(modifier: Modifier = Modifier) {
+    var currentIndex by remember { mutableStateOf(0) }
+    val currentArtwork = tvChannelsToArray()[currentIndex]
+
+    Column(
+        modifier
+            .fillMaxSize()
+            .padding(50.dp)
+    ) {
+        ArtSpaceImage(currentArtwork.logo, modifier = Modifier.weight(4f))
+        Spacer(modifier = Modifier.weight(0.5f))
+        ArtSpaceInfo(currentArtwork.name, currentArtwork.targetAudience, currentArtwork.channelNumber, currentArtwork.averageViewerRating,  modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.weight(0.5f))
+//        ButtonControls(modifier = Modifier.weight(1f))
+        Row(
+            modifier = modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Button(
+                onClick = {
+                    currentIndex = (currentIndex - 1 + tvShowsToArray().size) % tvShowsToArray().size
+                },
+                modifier = Modifier.size(width = 120.dp, height = 50.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.previous),
+                    fontSize = 16.sp
+                )
+            }
+//            Spacer(modifier = Modifier.width(60.dp))
+            Button(
+                onClick = {
+                    currentIndex = (currentIndex + 1) % tvShowsToArray().size
+                },
+                modifier = Modifier.size(width = 120.dp, height = 50.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.next),
+                    fontSize = 16.sp
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun ArtSpaceImage(
+    currentArtwork: String,
+    modifier: Modifier = Modifier
+) {
+
+    Image(
+        painter = currentArtwork,
+        contentDescription = currentArtwork,
+        modifier = modifier
+            .fillMaxSize()
+            .shadow(20.dp, shape = RoundedCornerShape(8.dp))
+            .background(Color.White)
+            .padding(20.dp),
+        contentScale = ContentScale.Fit
+    )
+}
+
+@Composable
+fun ArtSpaceInfo(
+    showName: String,
+    showTargetAudience: TargetAudience,
+    showChannelNumber: Int,
+    showAverageViewerRating: Double,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier
+            .fillMaxWidth()
+            .background(Color.Gray)
+            .padding(start = 30.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = showName,
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Light
+        )
+        Row(
+            verticalAlignment = Alignment.Bottom,
+        ) {
+            Text(
+                text = showTargetAudience.toString(),
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+            Text(
+                text = "($showChannelNumber)",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Light
+            )
+        }
+        Text(
+            text = showAverageViewerRating.toString(),
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Light
+        )
+    }
 }
