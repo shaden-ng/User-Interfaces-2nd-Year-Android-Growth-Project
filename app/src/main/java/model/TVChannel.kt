@@ -11,6 +11,6 @@ class TVChannel(
     val isHd: Boolean,
     val targetAudience: TargetAudience,
     val channelNumber: Int,
-    val averageViewerRating: Double,
+    var averageViewerRating: Double,
     val logo: String
 )
