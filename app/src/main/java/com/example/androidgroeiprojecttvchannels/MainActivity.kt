@@ -16,11 +16,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,10 +33,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Devices
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -55,7 +58,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    ArtSpaceAppLayout()
+                    ArtSpaceChannelAppLayout()
                 }
             }
         }
@@ -341,14 +344,18 @@ fun tvShowsToArray(): Array<TVShow> {
 
 
 fun getAantalShows(channelId: Int): Int {
-    return tvChannelsToArray().count { it.id == channelId }
+    return tvShowsToArray().count { it.channelId == channelId }
 }
 
 @Composable
 @Preview
-fun ArtSpaceAppLayout(modifier: Modifier = Modifier) {
+fun ArtSpaceChannelAppLayout(modifier: Modifier = Modifier) {
     var currentIndex by remember { mutableStateOf(0) }
-    val currentArtwork = tvChannelsToArray()[currentIndex]
+    val channels by remember { mutableStateOf(tvChannelsToArray()) }
+    val currentChannel = channels[currentIndex]
+    val showsAmount = getAantalShows(currentChannel.id)
+    var updatedAverageRatingLabel by remember { mutableStateOf(currentChannel.averageViewerRating) }
+    val focusManager = LocalFocusManager.current
 
     Column(
         modifier
@@ -356,29 +363,30 @@ fun ArtSpaceAppLayout(modifier: Modifier = Modifier) {
             .padding(50.dp)
     ) {
         ArtSpaceImage(
-            currentArtwork.drawableLogo,
-            currentArtwork.name,
+            currentChannel.drawableLogo,
+            currentChannel.name,
             modifier = Modifier.weight(4f)
         )
         Spacer(modifier = Modifier.weight(0.5f))
         ArtSpaceInfo(
-            currentArtwork.name,
-            currentArtwork.targetAudience,
-            currentArtwork.channelNumber,
-            currentArtwork.averageViewerRating,
-            onValueChange = { currentArtwork.averageViewerRating = it },
-            modifier = Modifier.weight(1f)
+            currentChannel,
+            updatedAverageRatingLabel,
+            showsAmount,
+            onValueChange = { newRating ->
+                updatedAverageRatingLabel = newRating
+                channels[currentIndex].averageViewerRating = newRating },
+            modifier = Modifier.weight(2.5f)
         )
         Spacer(modifier = Modifier.weight(0.5f))
-//        ButtonControls(modifier = Modifier.weight(1f))
         Row(
             modifier = modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Button(
                 onClick = {
-                    currentIndex =
-                        (currentIndex - 1 + tvShowsToArray().size) % tvShowsToArray().size
+                    currentIndex = previousChannel(currentIndex)
+                    updatedAverageRatingLabel = channels[currentIndex].averageViewerRating
+                    focusManager.clearFocus()
                 },
                 modifier = Modifier.size(width = 120.dp, height = 50.dp)
             ) {
@@ -387,10 +395,11 @@ fun ArtSpaceAppLayout(modifier: Modifier = Modifier) {
                     fontSize = 16.sp
                 )
             }
-//            Spacer(modifier = Modifier.width(60.dp))
             Button(
                 onClick = {
-                    currentIndex = (currentIndex + 1) % tvShowsToArray().size
+                    currentIndex = nextChannel(currentIndex)
+                    updatedAverageRatingLabel = channels[currentIndex].averageViewerRating
+                    focusManager.clearFocus()
                 },
                 modifier = Modifier.size(width = 120.dp, height = 50.dp)
             ) {
@@ -403,16 +412,32 @@ fun ArtSpaceAppLayout(modifier: Modifier = Modifier) {
     }
 }
 
+fun previousChannel(index: Int): Int {
+    return if (index > 0) {
+        index - 1
+    } else {
+        tvChannelsToArray().size - 1
+    }
+}
+
+fun nextChannel(index: Int): Int {
+    return if (index < tvChannelsToArray().size - 1 ) {
+        index + 1
+    } else {
+        0
+    }
+}
+
 @Composable
 fun ArtSpaceImage(
-    @DrawableRes currentArtworkLogo: Int,
-    currentArtworkDescription: String,
+    @DrawableRes currentChannelLogo: Int,
+    currentChannelDescription: String,
     modifier: Modifier = Modifier
 ) {
 
     Image(
-        painter = painterResource(id = currentArtworkLogo),
-        contentDescription = currentArtworkDescription,
+        painter = painterResource(id = currentChannelLogo),
+        contentDescription = currentChannelDescription,
         modifier = modifier
             .fillMaxSize()
             .shadow(20.dp, shape = RoundedCornerShape(8.dp))
@@ -424,14 +449,13 @@ fun ArtSpaceImage(
 
 @Composable
 fun ArtSpaceInfo(
-    showName: String,
-    showTargetAudience: TargetAudience,
-    showChannelNumber: Int,
-    showAverageViewerRating: Double,
+    currentChannel: TVChannel,
+    currentChannelRating: Double,
+    showsAmount: Int,
     onValueChange: (Double) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var averageRatingText by remember { mutableStateOf(showAverageViewerRating.toString()) }
+    var ratingInput by remember { mutableStateOf("") }
 
     Column(
         modifier
@@ -441,38 +465,61 @@ fun ArtSpaceInfo(
         verticalArrangement = Arrangement.Center
     ) {
         Row(
-            verticalAlignment = Alignment.Bottom,
         ) {
             Text(
-                text = showName,
+                text = currentChannel.name,
                 fontSize = 24.sp,
-                fontWeight = FontWeight.Light
+                fontWeight = FontWeight.Bold
             )
-            Spacer(modifier = Modifier.width(10.dp))
+            Spacer(modifier = Modifier.width(5.dp))
             Text(
-                text = "($showChannelNumber)",
+                text = "(${currentChannel.channelNumber})",
                 fontSize = 24.sp,
-                fontWeight = FontWeight.Light
+                fontWeight = FontWeight.Bold
             )
         }
         Text(
             text = "Target Audience: ${
-                showTargetAudience.name.lowercase().replaceFirstChar { it.uppercaseChar() }
+                currentChannel.targetAudience.name.lowercase()
+                    .replaceFirstChar { it.uppercaseChar() }
             }",
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold
         )
         Text(
-            text = "Average Viewer Rating: $showAverageViewerRating",
+            text = "Amount of Shows: $showsAmount",
             fontSize = 16.sp,
-            fontWeight = FontWeight.Light
+            fontWeight = FontWeight.Bold
         )
-        TextField(
-            value = averageRatingText,
-            onValueChange = {
-                averageRatingText = it
-                onValueChange(it.toDouble())
-            }
-        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Rating:",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Light,
+                modifier = Modifier
+            )
+            OutlinedTextField(
+                value = ratingInput,
+                onValueChange = { ratingInput = it },
+                label = { Text(text = currentChannelRating.toString()) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                keyboardActions = KeyboardActions(onDone = {
+                    val rating = ratingInput.toDoubleOrNull() ?: currentChannelRating
+                    onValueChange(rating)
+                    println(currentChannel.averageViewerRating)
+                    ratingInput = "" //reset value so, it can go out of focus making the label bigger again in the process
+                }),
+                modifier = Modifier
+                    .weight(2f)
+//                    .height(60.dp)
+                    .padding(end = 50.dp)
+            )
+        }
+
     }
 }
