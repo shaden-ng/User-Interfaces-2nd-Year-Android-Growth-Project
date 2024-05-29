@@ -58,7 +58,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    ArtSpaceChannelAppLayout()
+                    GroeiProjectAppLayout()
                 }
             }
         }
@@ -343,17 +343,17 @@ fun tvShowsToArray(): Array<TVShow> {
 }
 
 
-fun getAantalShows(channelId: Int): Int {
+fun getAmountShows(channelId: Int): Int {
     return tvShowsToArray().count { it.channelId == channelId }
 }
 
 @Composable
 @Preview
-fun ArtSpaceChannelAppLayout(modifier: Modifier = Modifier) {
+fun GroeiProjectAppLayout(modifier: Modifier = Modifier) {
     var currentIndex by remember { mutableStateOf(0) }
     val channels by remember { mutableStateOf(tvChannelsToArray()) }
     val currentChannel = channels[currentIndex]
-    val showsAmount = getAantalShows(currentChannel.id)
+    val amountShows = getAmountShows(currentChannel.id)
     var updatedAverageRatingLabel by remember { mutableStateOf(currentChannel.averageViewerRating) }
     val focusManager = LocalFocusManager.current
 
@@ -362,19 +362,20 @@ fun ArtSpaceChannelAppLayout(modifier: Modifier = Modifier) {
             .fillMaxSize()
             .padding(50.dp)
     ) {
-        ArtSpaceImage(
+        ChannelLogo(
             currentChannel.drawableLogo,
             currentChannel.name,
             modifier = Modifier.weight(4f)
         )
         Spacer(modifier = Modifier.weight(0.5f))
-        ArtSpaceInfo(
+        ChannelInfo(
             currentChannel,
             updatedAverageRatingLabel,
-            showsAmount,
+            amountShows,
             onValueChange = { newRating ->
                 updatedAverageRatingLabel = newRating
-                channels[currentIndex].averageViewerRating = newRating },
+                channels[currentIndex].averageViewerRating = newRating
+            },
             modifier = Modifier.weight(2.5f)
         )
         Spacer(modifier = Modifier.weight(0.5f))
@@ -421,7 +422,7 @@ fun previousChannel(index: Int): Int {
 }
 
 fun nextChannel(index: Int): Int {
-    return if (index < tvChannelsToArray().size - 1 ) {
+    return if (index < tvChannelsToArray().size - 1) {
         index + 1
     } else {
         0
@@ -429,7 +430,7 @@ fun nextChannel(index: Int): Int {
 }
 
 @Composable
-fun ArtSpaceImage(
+fun ChannelLogo(
     @DrawableRes currentChannelLogo: Int,
     currentChannelDescription: String,
     modifier: Modifier = Modifier
@@ -448,7 +449,7 @@ fun ArtSpaceImage(
 }
 
 @Composable
-fun ArtSpaceInfo(
+fun ChannelInfo(
     currentChannel: TVChannel,
     currentChannelRating: Double,
     showsAmount: Int,
@@ -508,18 +509,17 @@ fun ArtSpaceInfo(
                 label = { Text(text = currentChannelRating.toString()) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                keyboardActions = KeyboardActions(onDone = {
+                keyboardActions = KeyboardActions(onAny = {
                     val rating = ratingInput.toDoubleOrNull() ?: currentChannelRating
                     onValueChange(rating)
                     println(currentChannel.averageViewerRating)
-                    ratingInput = "" //reset value so, it can go out of focus making the label bigger again in the process
+                    ratingInput =
+                        "" //reset value so, it can go out of focus making the label bigger again in the process
                 }),
                 modifier = Modifier
                     .weight(2f)
-//                    .height(60.dp)
                     .padding(end = 50.dp)
             )
         }
-
     }
 }
