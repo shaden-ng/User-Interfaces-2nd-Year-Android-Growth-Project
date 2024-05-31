@@ -2,4 +2,11 @@
     <string name="app_name">AndroidGroeiProjectTVChannels</string>
     <string name="next">Next</string>
     <string name="previous">Previous</string>
+    <string name="ongoing">Ongoing</string>
+    <string name="ended">Ended</string>
+    <string name="target_audience">Target Audience: %1$s</string>
+    <string name="amount_of_shows">Amount of Shows: %1$s</string>
+    <string name="rating">Rating:</string>
+    <string name="episodes">Episodes: %1$s</string>
+    <string name="premiere_date">Premiere Date: %1$s</string>
 </resources>

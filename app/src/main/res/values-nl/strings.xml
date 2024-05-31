@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AndroidGroeiProjectTVChannels</string>
+    <string name="next">Volgende</string>
+    <string name="previous">Vorige</string>
+    <string name="ongoing">lopend</string>
+    <string name="ended">afgelopen</string>
+    <string name="target_audience">Doelgroep: %1$s</string>
+    <string name="amount_of_shows">Aantal Shows: %1$s</string>
+    <string name="rating">Rating:</string>
+    <string name="episodes">Afleveringen: %1$s</string>
+    <string name="premiere_date">Première Datum: %1$s</string>
+</resources>

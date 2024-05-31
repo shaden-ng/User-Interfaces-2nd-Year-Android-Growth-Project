@@ -12,13 +12,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -36,6 +41,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
@@ -47,6 +53,7 @@ import model.TVChannel
 import model.TVShow
 import model.TargetAudience
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -229,7 +236,7 @@ fun tvChannelsToArray(): Array<TVChannel> {
             "MTV",
             LocalDate.of(1981, 8, 1),
             true,
-            TargetAudience.YOUNG_ADULTS,
+            TargetAudience.TEENS,
             88,
             6.3,
             "https://seeklogo.com/images/M/mtv-music-television-logo-B016199701-seeklogo.com.png"
@@ -241,6 +248,7 @@ fun tvShowsToArray(): Array<TVShow> {
     return arrayOf(
         TVShow(
             1,
+            R.drawable.spongebob_squarepante_logo_9f8baa8ea6_seeklogo_com,
             "SpongeBob SquarePants",
             Genre.COMEDY,
             1,
@@ -251,6 +259,7 @@ fun tvShowsToArray(): Array<TVShow> {
         ),
         TVShow(
             2,
+            R.drawable.fairly_odd_parents_logo_b1b17188a4_seeklogo_com,
             "The Fairly OddParents",
             Genre.COMEDY,
             1,
@@ -261,6 +270,7 @@ fun tvShowsToArray(): Array<TVShow> {
         ),
         TVShow(
             3,
+            R.drawable.teen_titans_go_logo_4c6f96feba_seeklogo_com,
             "Teen Titans Go!",
             Genre.ACTION,
             2,
@@ -271,6 +281,7 @@ fun tvShowsToArray(): Array<TVShow> {
         ),
         TVShow(
             4,
+            R.drawable.adventure_time_logo_fe1b204b3d_seeklogo_com,
             "Adventure Time",
             Genre.FANTASY,
             2,
@@ -281,6 +292,7 @@ fun tvShowsToArray(): Array<TVShow> {
         ),
         TVShow(
             5,
+            R.drawable.mickey_mouse_clubhouse_logo_93f3131d59_seeklogo_com,
             "Mickey Mouse Clubhouse",
             Genre.KIDS,
             3,
@@ -291,6 +303,7 @@ fun tvShowsToArray(): Array<TVShow> {
         ),
         TVShow(
             6,
+            R.drawable.ducktales_logo_4851d91eaf_seeklogo_com,
             "DuckTales",
             Genre.ADVENTURE,
             3,
@@ -301,8 +314,9 @@ fun tvShowsToArray(): Array<TVShow> {
         ),
         TVShow(
             7,
+            R.drawable.doctor_who_2023_logo_4d898403f1_seeklogo_com,
             "Doctor Who",
-            Genre.SCIENCE_FICTION,
+            Genre.SCIENCEFICTION,
             4,
             LocalDate.of(1963, 11, 23),
             true,
@@ -311,6 +325,7 @@ fun tvShowsToArray(): Array<TVShow> {
         ),
         TVShow(
             8,
+            R.drawable.euphoria_logo_00acf5514a_seeklogo_com,
             "Euphoria",
             Genre.DRAMA,
             5,
@@ -321,6 +336,7 @@ fun tvShowsToArray(): Array<TVShow> {
         ),
         TVShow(
             9,
+            R.drawable.masterpiece_logo_8e12cac486_seeklogo_com,
             "Masterpiece",
             Genre.DRAMA,
             6,
@@ -331,6 +347,7 @@ fun tvShowsToArray(): Array<TVShow> {
         ),
         TVShow(
             10,
+            R.drawable.family_guy_logo_8e8042c80b_seeklogo_com,
             "Family Guy",
             Genre.COMEDY,
             7,
@@ -347,6 +364,10 @@ fun getAmountShows(channelId: Int): Int {
     return tvShowsToArray().count { it.channelId == channelId }
 }
 
+fun getShows(channelId: Int): List<TVShow> {
+    return tvShowsToArray().filter { it.channelId == channelId }
+}
+
 @Composable
 @Preview
 fun GroeiProjectAppLayout(modifier: Modifier = Modifier) {
@@ -357,58 +378,72 @@ fun GroeiProjectAppLayout(modifier: Modifier = Modifier) {
     var updatedAverageRatingLabel by remember { mutableStateOf(currentChannel.averageViewerRating) }
     val focusManager = LocalFocusManager.current
 
-    Column(
-        modifier
-            .fillMaxSize()
-            .padding(50.dp)
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize(),
     ) {
-        ChannelLogo(
-            currentChannel.drawableLogo,
-            currentChannel.name,
-            modifier = Modifier.weight(4f)
-        )
-        Spacer(modifier = Modifier.weight(0.5f))
-        ChannelInfo(
-            currentChannel,
-            updatedAverageRatingLabel,
-            amountShows,
-            onValueChange = { newRating ->
-                updatedAverageRatingLabel = newRating
-                channels[currentIndex].averageViewerRating = newRating
-            },
-            modifier = Modifier.weight(2.5f)
-        )
-        Spacer(modifier = Modifier.weight(0.5f))
-        Row(
-            modifier = modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Button(
-                onClick = {
-                    currentIndex = previousChannel(currentIndex)
-                    updatedAverageRatingLabel = channels[currentIndex].averageViewerRating
-                    focusManager.clearFocus()
+        item {
+            ChannelLogo(
+                currentChannel.drawableLogo,
+                currentChannel.name,
+                modifier = Modifier
+                    .padding(bottom = 100.dp)
+                    .fillMaxWidth()
+                    .height(300.dp)
+            )
+        }
+        item {
+            ChannelInfo(
+                currentChannel,
+                updatedAverageRatingLabel,
+                amountShows,
+                onValueChange = { newRating ->
+                    updatedAverageRatingLabel = newRating
+                    channels[currentIndex].averageViewerRating = newRating
                 },
-                modifier = Modifier.size(width = 120.dp, height = 50.dp)
+                modifier = Modifier
+                    .padding(bottom = 50.dp)
+                    .fillMaxWidth()
+            )
+        }
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth()
+                    .padding(bottom = 50.dp),
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(
-                    text = stringResource(R.string.previous),
-                    fontSize = 16.sp
-                )
+                Button(
+                    onClick = {
+                        currentIndex = previousChannel(currentIndex)
+                        updatedAverageRatingLabel = channels[currentIndex].averageViewerRating
+                        focusManager.clearFocus()
+                    },
+                    modifier = Modifier.size(width = 120.dp, height = 50.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.previous),
+                        fontSize = 16.sp
+                    )
+                }
+                Button(
+                    onClick = {
+                        currentIndex = nextChannel(currentIndex)
+                        updatedAverageRatingLabel = channels[currentIndex].averageViewerRating
+                        focusManager.clearFocus()
+                    },
+                    modifier = Modifier.size(width = 120.dp, height = 50.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.next),
+                        fontSize = 16.sp
+                    )
+                }
             }
-            Button(
-                onClick = {
-                    currentIndex = nextChannel(currentIndex)
-                    updatedAverageRatingLabel = channels[currentIndex].averageViewerRating
-                    focusManager.clearFocus()
-                },
-                modifier = Modifier.size(width = 120.dp, height = 50.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.next),
-                    fontSize = 16.sp
-                )
-            }
+        }
+        item {
+            ShowList(
+                showList = getShows(currentChannel.id),
+                modifier = Modifier.padding(20.dp,50.dp))
         }
     }
 }
@@ -461,6 +496,7 @@ fun ChannelInfo(
     Column(
         modifier
             .fillMaxWidth()
+            .shadow(20.dp, shape = RoundedCornerShape(8.dp))
             .background(Color.Gray)
             .padding(start = 30.dp),
         verticalArrangement = Arrangement.Center
@@ -480,15 +516,14 @@ fun ChannelInfo(
             )
         }
         Text(
-            text = "Target Audience: ${
+            text = stringResource(R.string.target_audience,
                 currentChannel.targetAudience.name.lowercase()
-                    .replaceFirstChar { it.uppercaseChar() }
-            }",
+                    .replaceFirstChar { it.uppercaseChar() }),
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold
         )
         Text(
-            text = "Amount of Shows: $showsAmount",
+            text = stringResource(R.string.amount_of_shows, showsAmount),
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold
         )
@@ -498,7 +533,7 @@ fun ChannelInfo(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Rating:",
+                text = stringResource(R.string.rating),
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Light,
                 modifier = Modifier
@@ -519,6 +554,74 @@ fun ChannelInfo(
                 modifier = Modifier
                     .weight(2f)
                     .padding(end = 50.dp)
+            )
+        }
+    }
+}
+
+@Composable
+fun ShowCard(show: TVShow, modifier: Modifier) {
+    val formatter = remember { DateTimeFormatter.ofPattern("dd-MM-yyyy") }
+    val formattedDate = remember(show.premierDate) { show.premierDate.format(formatter) }
+
+    Card(modifier = Modifier.padding(end = 8.dp)) {
+        Row(
+            modifier = modifier.padding(8.dp, 0.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Image(
+                painter = painterResource(id = show.drawableLogo),
+                contentDescription = show.name,
+                modifier = Modifier
+                    .width(128.dp)
+                    .height(128.dp),
+                contentScale = ContentScale.Fit
+            )
+            Spacer(modifier = Modifier.width(16.dp))
+            Column(
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    text = show.name,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = show.genre.toString().lowercase()
+                        .replaceFirstChar { it.uppercaseChar() },
+                    fontWeight = FontWeight.Bold,
+                    fontStyle = FontStyle.Italic
+                )
+                Text(
+                    text = stringResource(R.string.episodes, show.totalEpisodes),
+                    modifier = Modifier.align(Alignment.End)
+                )
+                Text(
+                    text = if (show.isOngoing) {
+                        stringResource(R.string.ongoing)
+                    } else {
+                        stringResource(R.string.ended)
+                    },
+                    fontStyle = FontStyle.Italic,
+                    modifier = Modifier.align(Alignment.End)
+                )
+                Text(
+                    text = stringResource(R.string.premiere_date, formattedDate),
+                    modifier = Modifier.align(Alignment.End)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun ShowList(showList: List<TVShow>, modifier: Modifier) {
+    LazyRow(
+        modifier = modifier,
+    ) {
+        items(showList) { show ->
+            ShowCard(
+                show = show,
+                modifier = Modifier.padding(8.dp)
             )
         }
     }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AndroidGroeiProjectTVChannels</string>
+    <string name="next">Sunod</string>
+    <string name="previous">Nakaraan</string>
+    <string name="ongoing">patuloy pa</string>
+    <string name="ended">tapos na</string>
+    <string name="target_audience">Madla: %1$s</string>
+    <string name="amount_of_shows">Ilan Shows: %1$s</string>
+    <string name="rating">Rating:</string>
+    <string name="episodes">Episodes: %1$s</string>
+    <string name="premiere_date">Unang Pagkakalabas: %1$s</string>
+</resources>

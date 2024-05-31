@@ -1,5 +1,5 @@
 package model
 
 enum class TargetAudience {
-    CHILDREN, ADULTS, SPORTS, YOUNG_ADULTS, GENERAL
+    CHILDREN, ADULTS, SPORTS, TEENS, GENERAL
 }
