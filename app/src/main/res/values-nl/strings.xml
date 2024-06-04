@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AndroidGroeiProjectTVChannels</string>
+    <string name="app_name">TVChannels</string>
     <string name="next">Volgende</string>
     <string name="previous">Vorige</string>
     <string name="ongoing">lopend</string>
@@ -10,4 +10,5 @@
     <string name="rating">Rating:</string>
     <string name="episodes">Afleveringen: %1$s</string>
     <string name="premiere_date">Première Datum: %1$s</string>
+    <string name="expand_button_content_description">uitvouw knop om alle programma\'s van het huidige kanaal weer te geven</string>
 </resources>

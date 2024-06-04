@@ -4,9 +4,14 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,12 +27,24 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,15 +52,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -63,7 +83,7 @@ class MainActivity : ComponentActivity() {
                 // A surface container using the 'background' color from the theme
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
+                    color = MaterialTheme.colorScheme.primaryContainer
                 ) {
                     GroeiProjectAppLayout()
                 }
@@ -369,7 +389,6 @@ fun getShows(channelId: Int): List<TVShow> {
 }
 
 @Composable
-@Preview
 fun GroeiProjectAppLayout(modifier: Modifier = Modifier) {
     var currentIndex by remember { mutableStateOf(0) }
     val channels by remember { mutableStateOf(tvChannelsToArray()) }
@@ -377,73 +396,97 @@ fun GroeiProjectAppLayout(modifier: Modifier = Modifier) {
     val amountShows = getAmountShows(currentChannel.id)
     var updatedAverageRatingLabel by remember { mutableStateOf(currentChannel.averageViewerRating) }
     val focusManager = LocalFocusManager.current
+    var expandedShows by remember { mutableStateOf(false) }
 
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize(),
-    ) {
-        item {
-            ChannelLogo(
-                currentChannel.drawableLogo,
-                currentChannel.name,
-                modifier = Modifier
-                    .padding(bottom = 100.dp)
-                    .fillMaxWidth()
-                    .height(300.dp)
-            )
-        }
-        item {
-            ChannelInfo(
-                currentChannel,
-                updatedAverageRatingLabel,
-                amountShows,
-                onValueChange = { newRating ->
-                    updatedAverageRatingLabel = newRating
-                    channels[currentIndex].averageViewerRating = newRating
-                },
-                modifier = Modifier
-                    .padding(bottom = 50.dp)
-                    .fillMaxWidth()
-            )
-        }
-        item {
-            Row(
-                modifier = Modifier.fillMaxWidth()
-                    .padding(bottom = 50.dp),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Button(
-                    onClick = {
-                        currentIndex = previousChannel(currentIndex)
-                        updatedAverageRatingLabel = channels[currentIndex].averageViewerRating
-                        focusManager.clearFocus()
+    Scaffold(
+        topBar = { GroeiProjectAppBar(modifier) },
+        containerColor = MaterialTheme.colorScheme.primaryContainer
+    ) { it ->
+        LazyColumn(
+            contentPadding = it,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(top = 8.dp),
+        ) {
+            item {
+                ChannelLogo(
+                    currentChannel.drawableLogo,
+                    currentChannel.name,
+                    modifier = Modifier
+                        .padding(bottom = 25.dp)
+                        .fillMaxWidth()
+                        .height(300.dp)
+                        .clip(MaterialTheme.shapes.medium)
+                )
+            }
+            item {
+                ChannelInfo(
+                    currentChannel,
+                    updatedAverageRatingLabel,
+                    amountShows,
+                    onValueChange = { newRating ->
+                        updatedAverageRatingLabel = newRating
+                        channels[currentIndex].averageViewerRating = newRating
                     },
-                    modifier = Modifier.size(width = 120.dp, height = 50.dp)
+                    modifier = Modifier
+                        .padding(bottom = 25.dp)
+                        .fillMaxWidth()
+                        .clip(MaterialTheme.shapes.medium)
+                )
+            }
+            item {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 50.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text(
-                        text = stringResource(R.string.previous),
-                        fontSize = 16.sp
-                    )
-                }
-                Button(
-                    onClick = {
-                        currentIndex = nextChannel(currentIndex)
-                        updatedAverageRatingLabel = channels[currentIndex].averageViewerRating
-                        focusManager.clearFocus()
-                    },
-                    modifier = Modifier.size(width = 120.dp, height = 50.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.next),
-                        fontSize = 16.sp
-                    )
+                    Button(
+                        onClick = {
+                            currentIndex = previousChannel(currentIndex)
+                            updatedAverageRatingLabel = channels[currentIndex].averageViewerRating
+                            focusManager.clearFocus()
+                        },
+                        shape = MaterialTheme.shapes.medium,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.secondary,
+                            contentColor = MaterialTheme.colorScheme.onSecondary
+                        ),
+                        modifier = Modifier.size(width = 120.dp, height = 50.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.previous),
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                    }
+                    Button(
+                        onClick = {
+                            currentIndex = nextChannel(currentIndex)
+                            updatedAverageRatingLabel = channels[currentIndex].averageViewerRating
+                            focusManager.clearFocus()
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.secondary,
+                            contentColor = MaterialTheme.colorScheme.onSecondary
+                        ),
+                        modifier = Modifier
+                            .size(width = 120.dp, height = 50.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.next),
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                    }
                 }
             }
-        }
-        item {
-            ShowList(
-                showList = getShows(currentChannel.id),
-                modifier = Modifier.padding(20.dp,50.dp))
+            item {
+                ShowList(
+                    showList = getShows(currentChannel.id),
+                    expanded = expandedShows,
+                    onClick = { expandedShows = !expandedShows },
+                    modifier = Modifier.padding(20.dp, 50.dp)
+                )
+            }
         }
     }
 }
@@ -470,14 +513,13 @@ fun ChannelLogo(
     currentChannelDescription: String,
     modifier: Modifier = Modifier
 ) {
-
     Image(
         painter = painterResource(id = currentChannelLogo),
         contentDescription = currentChannelDescription,
         modifier = modifier
             .fillMaxSize()
             .shadow(20.dp, shape = RoundedCornerShape(8.dp))
-            .background(Color.White)
+            .background(color = MaterialTheme.colorScheme.onPrimaryContainer)
             .padding(20.dp),
         contentScale = ContentScale.Fit
     )
@@ -497,35 +539,39 @@ fun ChannelInfo(
         modifier
             .fillMaxWidth()
             .shadow(20.dp, shape = RoundedCornerShape(8.dp))
-            .background(Color.Gray)
-            .padding(start = 30.dp),
+            .background(color = MaterialTheme.colorScheme.primary)
+            .padding(30.dp),
         verticalArrangement = Arrangement.Center
     ) {
         Row(
         ) {
             Text(
                 text = currentChannel.name,
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.headlineLarge,
+                color = MaterialTheme.colorScheme.onPrimary
             )
             Spacer(modifier = Modifier.width(5.dp))
             Text(
                 text = "(${currentChannel.channelNumber})",
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.headlineLarge,
+                color = MaterialTheme.colorScheme.onPrimary
             )
         }
         Text(
             text = stringResource(R.string.target_audience,
                 currentChannel.targetAudience.name.lowercase()
                     .replaceFirstChar { it.uppercaseChar() }),
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onPrimary
         )
         Text(
             text = stringResource(R.string.amount_of_shows, showsAmount),
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onPrimary
         )
         Row(
             modifier = Modifier
@@ -534,14 +580,21 @@ fun ChannelInfo(
         ) {
             Text(
                 text = stringResource(R.string.rating),
-                fontSize = 16.sp,
                 fontWeight = FontWeight.Light,
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier
             )
             OutlinedTextField(
                 value = ratingInput,
                 onValueChange = { ratingInput = it },
-                label = { Text(text = currentChannelRating.toString()) },
+                label = {
+                    Text(
+                        text = currentChannelRating.toString(),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 keyboardActions = KeyboardActions(onAny = {
@@ -560,11 +613,50 @@ fun ChannelInfo(
 }
 
 @Composable
-fun ShowCard(show: TVShow, modifier: Modifier) {
+@OptIn(ExperimentalMaterial3Api::class)
+fun GroeiProjectAppBar(modifier: Modifier = Modifier) {
+    CenterAlignedTopAppBar(
+        title = {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                Image(
+                    modifier = Modifier
+                        .size(128.dp)
+                        .padding(16.dp),
+                    painter = painterResource(R.drawable.foreground),
+                    contentDescription = null
+                )
+                Text(
+                    text = stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.displayMedium
+                )
+            }
+        },
+        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+            containerColor = MaterialTheme.colorScheme.tertiary,
+            titleContentColor = MaterialTheme.colorScheme.onTertiary,
+        ),
+        modifier = modifier.fillMaxWidth()
+    )
+}
+
+@Composable
+fun ShowCard(show: TVShow, modifier: Modifier = Modifier) {
     val formatter = remember { DateTimeFormatter.ofPattern("dd-MM-yyyy") }
     val formattedDate = remember(show.premierDate) { show.premierDate.format(formatter) }
 
-    Card(modifier = Modifier.padding(end = 8.dp)) {
+    Card(
+        modifier = Modifier
+            .padding(end = 8.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.tertiary,
+            contentColor = MaterialTheme.colorScheme.onTertiary
+        )
+    ) {
         Row(
             modifier = modifier.padding(8.dp, 0.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -614,15 +706,81 @@ fun ShowCard(show: TVShow, modifier: Modifier) {
 }
 
 @Composable
-fun ShowList(showList: List<TVShow>, modifier: Modifier) {
-    LazyRow(
-        modifier = modifier,
-    ) {
-        items(showList) { show ->
-            ShowCard(
-                show = show,
-                modifier = Modifier.padding(8.dp)
+fun ShowList(
+    showList: List<TVShow>,
+    expanded: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(color = MaterialTheme.colorScheme.tertiaryContainer)
+            .padding(top = 16.dp)
+            .animateContentSize(
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioNoBouncy,
+                    stiffness = Spring.StiffnessMedium
+                )
             )
+    ) {
+        Row(modifier = Modifier
+            .clip(MaterialTheme.shapes.medium)
+            .background(MaterialTheme.colorScheme.tertiary)
+            .padding(horizontal = 150.dp),
+        ) {
+            Text(
+                text = "Shows",
+                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.displaySmall,
+                color = MaterialTheme.colorScheme.onTertiary,
+                modifier = Modifier
+            )
+            Spacer(modifier = Modifier.weight(2f))
+            IconButton(
+                onClick = onClick,
+                modifier = Modifier
+            ) {
+                Icon(
+                    imageVector = if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                    contentDescription = stringResource(id = R.string.expand_button_content_description) ,
+                    tint = MaterialTheme.colorScheme.onTertiary
+                )
+            }
+        }
+        if(expanded) {
+            LazyRow(
+                modifier = modifier,
+            ) {
+                items(showList) { show ->
+                    ShowCard(
+                        show = show,
+                        modifier = Modifier.padding(8.dp)
+                    )
+                }
+            }
         }
     }
+}
+
+@Composable
+@Preview(showBackground = true)
+fun GroeiProjectAppLayoutPreview() {
+    AndroidGroeiProjectTVChannelsTheme {
+        GroeiProjectAppLayout()
+    }
+}
+
+@Composable
+@Preview(showBackground = true)
+fun GroeiProjectAppLayoutPreviewDarkMode() {
+    AndroidGroeiProjectTVChannelsTheme(darkTheme = true) {
+        GroeiProjectAppLayout()
+    }
+}
+
+@Composable
+@Preview
+fun ShowCardPreview() {
+    ShowCard(show = tvShowsToArray()[1])
 }
