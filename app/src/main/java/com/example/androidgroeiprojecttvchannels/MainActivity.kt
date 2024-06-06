@@ -22,8 +22,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -68,6 +70,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.androidgroeiprojecttvchannels.ui.theme.AndroidGroeiProjectTVChannelsTheme
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import model.Genre
 import model.TVChannel
 import model.TVShow
@@ -479,13 +484,19 @@ fun GroeiProjectAppLayout(modifier: Modifier = Modifier) {
                     }
                 }
             }
-            item {
-                ShowList(
-                    showList = getShows(currentChannel.id),
-                    expanded = expandedShows,
-                    onClick = { expandedShows = !expandedShows },
-                    modifier = Modifier.padding(20.dp, 50.dp)
-                )
+            item{
+                Box(
+                    modifier = Modifier
+                        .background(if(expandedShows)MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.primaryContainer)
+                ) {
+                    ShowList(
+                        showList = getShows(currentChannel.id),
+                        expanded = expandedShows,
+                        onClick = { expandedShows = !expandedShows },
+                        modifier = Modifier
+                            .padding(20.dp, 50.dp)
+                    )
+                }
             }
         }
     }
@@ -715,7 +726,6 @@ fun ShowList(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(color = MaterialTheme.colorScheme.tertiaryContainer)
             .padding(top = 16.dp)
             .animateContentSize(
                 animationSpec = spring(
